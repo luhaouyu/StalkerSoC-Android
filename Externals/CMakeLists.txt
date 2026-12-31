@@ -13,6 +13,10 @@ add_subdirectory(ode)
 add_compile_options(${XRAY_DISABLE_WARNINGS})
 
 add_subdirectory(GameSpy)
+if (ANDROID AND TARGET GameSpy-oxr)
+    # Android Bionic does not provide POSIX pthread_cancel(); stub safely for single-player Android builds.
+    target_compile_definitions(GameSpy-oxr PRIVATE "pthread_cancel(t)=(0)")
+endif()
 add_subdirectory(imgui-proj)
 
 if (NOT TARGET xrLuabind)
