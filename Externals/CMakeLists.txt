@@ -14,8 +14,8 @@ add_compile_options(${XRAY_DISABLE_WARNINGS})
 
 add_subdirectory(GameSpy)
 if (ANDROID AND TARGET GameSpy-oxr)
-    # Android Bionic does not provide POSIX pthread_cancel(); stub safely for single-player Android builds.
-    target_compile_definitions(GameSpy-oxr PRIVATE "pthread_cancel(t)=(0)")
+    # Android Bionic does not provide POSIX pthread_cancel(); force-include compat shim.
+    target_compile_options(GameSpy-oxr PRIVATE -include "${CMAKE_SOURCE_DIR}/cmake/android_gamespy_compat.h")
 endif()
 add_subdirectory(imgui-proj)
 
